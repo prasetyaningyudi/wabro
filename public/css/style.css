@@ -249,9 +249,16 @@ td.right, th.right { text-align: right; }
 
 .preview { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; white-space: pre-wrap; }
 
-.pager { display: flex; gap: 6px; margin-top: 14px; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; }
 .pager a { padding: 5px 10px; border: 1px solid var(--border); border-radius: 7px; color: var(--muted); }
-.pager a.on { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.pager a:hover { border-color: var(--accent2); color: var(--accent2); }
+.pager a.on, .pager .on { background: var(--accent2); color: #fff; border: 1px solid var(--accent2); border-radius: 7px; padding: 5px 10px; }
+.pager .dis { padding: 5px 10px; border: 1px solid var(--border); border-radius: 7px; color: var(--muted); opacity: 0.4; }
+.pager .gap { padding: 5px 2px; color: var(--muted); }
+.pager .nums { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pager .info { margin-left: auto; color: var(--muted); font-size: 13px; }
+.pager.top { margin: 0 0 14px; }
+.pager.bottom { margin-top: 0; }
 
 .login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
 .login-card { width: 340px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }

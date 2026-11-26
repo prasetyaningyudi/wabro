@@ -186,6 +186,7 @@
     </select>
     <button class="btn ghost small">Filter</button>
   </form>
+  <%- include('partials/pager', { extraClass: 'top' }) %>
   <table>
     <thead><tr><th>Nomor</th><th>Nama</th><th>Jadwal</th><th>Status</th><th>Error</th><th>Waktu</th><th>Aksi</th></tr></thead>
     <tbody id="recip-body">
@@ -223,13 +224,9 @@
     </tbody>
   </table>
   <% if (pages > 1) { %>
-    <div class="row-gap" style="justify-content:space-between;padding-top:8px">
-      <span class="muted">Halaman <%= page %> dari <%= pages %> — menampilkan <%= recipients.length %> dari <%= total %> penerima</span>
-      <span class="row-gap">
-        <% const pageUrl = (p) => `/campaigns/${campaign.id}?status=${encodeURIComponent(statusFilter)}&q=${encodeURIComponent(q)}&page=${p}`; %>
-        <% if (page > 1) { %><a class="btn ghost small" href="<%= pageUrl(page - 1) %>">Sebelumnya</a><% } %>
-        <% if (page < pages) { %><a class="btn ghost small" href="<%= pageUrl(page + 1) %>">Berikutnya</a><% } %>
-      </span>
+    <div class="row-gap" style="justify-content:space-between;padding-top:8px;flex-wrap:wrap">
+      <span class="muted">Menampilkan <%= recipients.length %> dari <%= total %> penerima</span>
+      <%- include('partials/pager', { extraClass: 'bottom' }) %>
     </div>
   <% } %>
 </div>

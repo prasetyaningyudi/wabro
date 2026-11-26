@@ -1,0 +1,52 @@
+<%# params: page, pages, q, statusFilter, extraClass %>
+<% if (pages > 1) { %>
+  <%
+    const pageUrl = (p) => {
+      const qs = new URLSearchParams();
+      if (statusFilter) qs.set('status', String(statusFilter));
+      if (q) qs.set('q', String(q));
+      qs.set('page', String(p));
+      return `/campaigns/${campaign.id}?${qs.toString()}`;
+    };
+    const win = [];
+    const push = (p) => { if (!win.includes(p)) win.push(p); };
+    if (pages <= 9) {
+      for (let p = 1; p <= pages; p++) push(p);
+    } else {
+      push(1);
+      for (let p = page - 2; p <= page + 2; p++) if (p > 1 && p < pages) push(p);
+      push(pages);
+    }
+    win.sort((a, b) => a - b);
+    const full = [];
+    win.forEach((p, i) => {
+      if (i && p - win[i - 1] === 2) full.push(win[i - 1] + 1);
+      full.push(p);
+    });
+  %>
+  <div class="pager <%= typeof extraClass !== 'undefined' && extraClass ? extraClass : '' %>">
+    <% if (page > 1) { %>
+      <a href="<%= pageUrl(1) %>" title="Halaman pertama">« Mulai</a>
+      <a href="<%= pageUrl(page - 1) %>" title="Halaman sebelumnya">‹ Sebelumnya</a>
+    <% } else { %>
+      <span class="dis">« Mulai</span>
+      <span class="dis">‹ Sebelumnya</span>
+    <% } %>
+    <span class="nums">
+      <% let last = 0; %>
+      <% full.forEach((p) => { %>
+        <% if (p - last > 1) { %><span class="gap">…</span><% } %>
+        <% if (p === page) { %><span class="on"><%= p %></span><% } else { %><a href="<%= pageUrl(p) %>"><%= p %></a><% } %>
+        <% last = p; %>
+      <% }) %>
+    </span>
+    <% if (page < pages) { %>
+      <a href="<%= pageUrl(page + 1) %>" title="Halaman berikutnya">Berikutnya ›</a>
+      <a href="<%= pageUrl(pages) %>" title="Halaman terakhir">Akhir »</a>
+    <% } else { %>
+      <span class="dis">Berikutnya ›</span>
+      <span class="dis">Akhir »</span>
+    <% } %>
+    <span class="info">Halaman <%= page %> dari <%= pages %></span>
+  </div>
+<% } %>
