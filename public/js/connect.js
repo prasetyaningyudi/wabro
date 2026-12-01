@@ -72,4 +72,28 @@
       window.location.reload();
     });
   }
+
+  // Reset sesi: hapus login lama total → QR baru.
+  // Berbeda dari "Muat ulang QR" yang TIDAK menghapus sesi.
+  const btnReset = document.getElementById('btn-reset');
+  if (btnReset) {
+    btnReset.addEventListener('click', async () => {
+      if (!confirm('Hapus sesi WhatsApp saat ini dan minta QR baru?\n\nJika QR lama hanya kedaluwarsa, cukup pakai "Muat ulang QR".')) return;
+      btnReset.disabled = true;
+      btnReset.textContent = 'Memuat…';
+      try {
+        const res = await fetch('/connect/reset', { method: 'POST' });
+        if (!res.ok) {
+          const data = await res.json().catch(() => null);
+          if (msg) msg.textContent = `Gagal reset: ${data?.error || res.status}`;
+        }
+        // snapshot baru datang lewat event wa:status → render() jalan sendiri
+      } catch {
+        if (msg) msg.textContent = 'Gagal menghubungi server. Coba lagi.';
+      } finally {
+        btnReset.disabled = false;
+        btnReset.textContent = 'Reset sesi (mulai baru)';
+      }
+    });
+  }
 })();

@@ -30,6 +30,17 @@ router.post('/start', async (req, res) => {
   }
 });
 
+// wipe sesi total + mulai segar (terpisah dari "Muat ulang QR" yang tidak menghapus sesi)
+router.post('/reset', async (req, res) => {
+  try {
+    const snap = await waSession.resetSession();
+    res.json(snap);
+  } catch (err) {
+    console.error('connect/reset:', err);
+    res.status(500).json({ error: String(err?.message || err), ...waSession.snapshot() });
+  }
+});
+
 router.post('/logout', async (req, res) => {
   try {
     await waSession.logout();
