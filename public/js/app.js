@@ -18,6 +18,11 @@ socket.on('wa:status', (snap) => {
   document.dispatchEvent(new CustomEvent('wa:status', { detail: snap }));
 });
 
+socket.on('connect_error', () => {
+  // handshake socket.io ditolak/gagal: server akan kirim ulang snapshot saat tersambung lagi
+  console.warn('socket.io: koneksi ke server gagal');
+});
+
 const themeBtn = document.getElementById('theme-toggle');
 if (themeBtn) {
   const currentTheme = () => document.documentElement.getAttribute('data-theme') || 'light';

@@ -6,6 +6,12 @@
   const initial = window.WA_INITIAL || null;
   let prev = initial ? initial.status : null;
 
+  function hideQr() {
+    if (!qrImg) return;
+    qrImg.hidden = true;
+    qrImg.removeAttribute('src');
+  }
+
   function render(snap) {
     if (badge) badge.textContent = snap.status;
     if (snap.status === 'connected') {
@@ -21,9 +27,14 @@
         qrImg.hidden = false;
       }
       if (msg) msg.textContent = 'Pindai QR ini dengan WhatsApp HP kamu.';
+    } else if (snap.status === 'qr') {
+      hideQr();
+      if (msg) msg.textContent = 'QR gagal dimuat. Klik "Muat ulang QR" untuk mencoba lagi.';
     } else if (snap.status === 'connecting') {
+      hideQr();
       if (msg) msg.textContent = 'Menyambung…';
     } else {
+      hideQr();
       if (msg) msg.textContent = 'Terputus. Klik tombol untuk memuat QR baru.';
     }
   }
@@ -37,7 +48,15 @@
       btn.disabled = true;
       btn.textContent = 'Memuat…';
       try {
-        await fetch('/connect/start', { method: 'POST' });
+        const res = await fetch('/connect/start', { method: 'POST' });
+        const data = await res.json().catch(() => null);
+        if (!res.ok) {
+          hideQr();
+          if (msg) msg.textContent = `Gagal memuat QR: ${data?.error || res.status}`;
+        }
+        // snapshot baru akan datang lewat event wa:status → render() jalan sendiri
+      } catch {
+        if (msg) msg.textContent = 'Gagal menghubungi server. Coba lagi.';
       } finally {
         btn.disabled = false;
         btn.textContent = 'Muat ulang QR';

@@ -22,8 +22,8 @@ router.get('/status', (req, res) => {
 
 router.post('/start', async (req, res) => {
   try {
-    await waSession.start();
-    res.json(waSession.snapshot());
+    const snap = await waSession.restart();
+    res.json(snap);
   } catch (err) {
     console.error('connect/start:', err);
     res.status(500).json({ error: String(err?.message || err), ...waSession.snapshot() });
